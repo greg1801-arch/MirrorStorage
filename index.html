@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Архив Telegram</title>
+<style>
+:root{--bg:#fff;--hd:#527da3;--in:#fff;--out:#effdde;--tx:#000;--sub:#707579;--ac:#3390ec;--wall:#cfe3c0;--ln:rgba(0,0,0,.1);--chip:rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1621;--hd:#17212b;--in:#182533;--out:#2b5278;--tx:#f5f5f5;--sub:#7d8b99;--ac:#6ab3f3;--wall:#0b141c;--ln:rgba(255,255,255,.1);--chip:rgba(255,255,255,.08);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1621;--hd:#17212b;--in:#182533;--out:#2b5278;--tx:#f5f5f5;--sub:#7d8b99;--ac:#6ab3f3;--wall:#0b141c;--ln:rgba(255,255,255,.1);--chip:rgba(255,255,255,.08);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--wall);color:var(--tx);font:16px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+#app{max-width:760px;margin:0 auto;min-height:100vh;background:var(--bg)}#chat{background:var(--wall);min-height:100vh}
+[hidden]{display:none!important}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--hd);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:56px}
+.hd .t{flex:1;min-width:0}.hd b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd small{opacity:.8;font-size:12px}
+.ib{font-size:20px;color:#fff;padding:6px 8px;border-radius:50%}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:600 18px sans-serif}
+.row{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ln);cursor:pointer;align-items:center}.row:hover{background:var(--chip)}
+.row .t{flex:1;min-width:0}.row .t div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row small{color:var(--sub)}
+.empty{padding:28px 20px;color:var(--sub)}.empty h2{color:var(--tx);margin:0 0 8px}.empty ol{padding-left:20px}
+.btn{background:var(--ac);color:#fff;padding:10px 16px;border-radius:10px;margin:4px 6px 4px 0;display:inline-block}.btn.g{background:var(--chip);color:var(--tx)}
+.note{font-size:13px;color:var(--sub);padding:12px 16px}
+.bar{background:var(--bg);padding:8px 10px;border-bottom:1px solid var(--ln);position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:9}
+.bar input[type=search],.bar input[type=date]{background:var(--chip);color:var(--tx);border:0;border-radius:10px;padding:9px 12px;font:inherit;width:100%;margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto}.chips button{background:var(--chip);padding:5px 12px;border-radius:16px;white-space:nowrap;font-size:14px}.chips .on{background:var(--ac);color:#fff}
+#msgs{padding:8px 8px 90px}.ban{text-align:center;font-size:12px;color:var(--sub);background:var(--chip);border-radius:12px;padding:6px 10px;margin:4px auto 8px;max-width:420px}
+.dt{text-align:center;margin:10px 0}.dt span,.svc{background:rgba(0,0,0,.28);color:#fff;font-size:13px;padding:3px 10px;border-radius:12px}.svc{display:table;margin:8px auto;text-align:center}
+.m{display:flex;margin:2px 0}.m.out{justify-content:flex-end}.bb{max-width:min(82%,520px);background:var(--in);border-radius:14px;padding:6px 9px 4px;box-shadow:0 1px 1px var(--ln);position:relative;overflow-wrap:anywhere}
+.out .bb{background:var(--out);border-bottom-right-radius:4px}.in .bb{border-bottom-left-radius:4px}.bare .bb{background:none;box-shadow:none;padding:0}
+.tx{white-space:pre-wrap}.tx a{color:var(--ac)}.tx code{background:var(--chip);padding:0 3px;border-radius:4px}.nm{display:block;font-size:14px}
+.mt{float:right;font-size:11px;color:var(--sub);margin:6px 0 0 10px}.mt em{font-style:normal}.bb::after{content:"";display:block;clear:both}
+.fw{color:var(--ac);font-size:14px;border-left:2px solid var(--ac);padding-left:6px;margin-bottom:3px}
+.rp{display:block;border-left:2px solid var(--ac);background:var(--chip);border-radius:4px;padding:2px 6px;margin-bottom:4px;font-size:14px;cursor:pointer}.rp b{display:block;color:var(--ac)}
+.ph,video{display:block;max-width:100%;border-radius:10px;cursor:zoom-in;max-height:70vh;margin-bottom:3px}video{cursor:default;min-width:220px}
+.rd{width:220px!important;height:220px;border-radius:50%!important;object-fit:cover;cursor:pointer}.st{width:170px;height:170px;object-fit:contain;cursor:default}
+.tgs{font-size:64px;text-align:center}.tgs small{display:block;font-size:11px;color:var(--sub)}
+.miss{background:var(--chip);color:var(--sub);border-radius:8px;padding:10px;font-size:14px;margin-bottom:3px}
+.fl{display:block;padding:8px;color:var(--ac);text-decoration:none;font-size:15px}.vo{display:flex;align-items:center;gap:8px;min-width:220px}audio{max-width:100%}
+.pl{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;flex:none}.wf{display:flex;align-items:center;gap:2px;height:28px;flex:1}.wf i{flex:1;background:var(--sub);opacity:.4;border-radius:2px}.wf i.on{background:var(--ac);opacity:1}
+.hl .bb{outline:2px solid var(--ac)}.go{color:var(--ac);font-size:13px;display:block;padding:2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:3px}.grid .ph,.grid video{width:100%;height:110px;object-fit:cover;border-radius:0;margin:0;min-width:0}
+.fab{position:fixed;right:14px;z-index:12;width:42px;height:42px;border-radius:50%;background:var(--bg);box-shadow:0 2px 8px var(--ln);font-size:18px}
+#lb,#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.88);display:grid;place-items:center}#lb img{max-width:96vw;max-height:92vh}
+#sheet{background:rgba(0,0,0,.5)}#sheet .c{background:var(--bg);width:min(92vw,460px);max-height:80vh;overflow:auto;border-radius:16px;padding:16px}
+.bar2{height:8px;background:var(--ac);border-radius:4px;margin:2px 0 8px}#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;z-index:40;max-width:90vw;font-size:14px}
+</style></head><body>
+<div id="app">
+<div id="list"><div class="hd"><div class="t"><b>Архивы переписок</b><small>Только на этом устройстве · офлайн</small></div><button class="ib" id="imp">＋</button></div><div id="rows"></div>
+<div class="note">🔒 Данные хранятся только в этом браузере (IndexedDB), никуда не отправляются. Очистка данных сайта удалит архивы — делайте экспорт (⋯ в чате).</div></div>
+<div id="chat" hidden>
+<div class="hd"><button class="ib" id="back">←</button><span id="av"></span><div class="t"><b id="cn"></b><small id="cs"></small></div><button class="ib" id="bs">🔍</button><button class="ib" id="bst">📊</button><button class="ib" id="bm">⋯</button></div>
+<div class="bar" id="bar" hidden><input type="search" id="q" placeholder="Поиск по сообщениям"><input type="date" id="dq" title="Перейти к дате"><div class="chips" id="chips"></div></div>
+<div id="msgs"></div><button class="fab" id="up" style="bottom:calc(70px + env(safe-area-inset-bottom,0px))">↑</button><button class="fab" id="dn" style="bottom:calc(18px + env(safe-area-inset-bottom,0px))">↓</button></div></div>
+<div id="lb" hidden></div><div id="sheet" hidden></div><div id="toast" hidden></div>
+<input type="file" id="f1" hidden accept=".zip,.json" multiple><input type="file" id="f2" hidden webkitdirectory>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=(t,ms=4500)=>{const e=$('#toast');e.textContent=t;e.hidden=!t;clearTimeout(toast.t);if(ms)toast.t=setTimeout(()=>e.hidden=true,ms)};
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+const av=(n,e='')=>`<i class="av" style="background:hsl(${hue(n)} 50% 48%)">${esc([...(n||'?').trim()][0]||'?').toUpperCase()}</i>`;
+const db=new Promise((ok,no)=>{const r=indexedDB.open('tgarchive',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('chats',{keyPath:'id'});d.createObjectStore('msgs');d.createObjectStore('media')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(s,m,f)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction(s,m),o=f(t.objectStore(s));t.oncomplete=()=>ok(o&&o.result);t.onerror=t.onabort=()=>no(t.error)})};
+const put=(s,v,k)=>tx(s,'readwrite',o=>o.put(v,k)),get=(s,k)=>tx(s,'readonly',o=>o.get(k)),all=s=>tx(s,'readonly',o=>o.getAll()),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k));
+const delPrefix=p=>tx('media','readwrite',o=>o.delete(IDBKeyRange.bound(p,p+'\uffff')));
+const LBL={photo:'Фото',video:'Видео',gif:'GIF',round:'Видеосообщение',voice:'Голосовое',audio:'Аудио',file:'Файл',sticker:'Стикер'};
+const KF={photo:['photo'],video:['video','gif'],round:['round'],voice:['voice'],file:['file','audio'],sticker:['sticker']};
+/* ---------- parsing ---------- */
+function wrap(e,s){if(typeof e==='string')return esc(s);const x=esc(s);switch(e.type){case'bold':return`<b>${x}</b>`;case'italic':return`<i>${x}</i>`;case'code':case'pre':return`<code>${x}</code>`;case'link':return/^https?:/.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener">${x}</a>`:x;case'text_link':return/^https?:/.test(e.href)?`<a href="${esc(e.href)}" target="_blank" rel="noopener">${x}</a>`:x}return x}
+function txt(t){let h='',p='';for(const e of Array.isArray(t)?t:[t]){const s=typeof e==='string'?e:(e&&e.text)||'';p+=s;h+=wrap(e,s)}return[h,p]}
+function svcText(m){const M={create_group:'создал(а) группу',invite_members:'добавил(а) участников',remove_members:'удалил(а) участников',join_group_by_link:'вступил(а) по ссылке',pin_message:'закрепил(а) сообщение',phone_call:'звонок'+(m.duration_seconds?` · ${m.duration_seconds} с`:''),edit_group_title:'изменил(а) название',clear_history:'очистил(а) историю'};return`${m.actor||''} ${M[m.action]||m.action||'служебное событие'}`.trim()}
+function norm(m){const r={id:m.id,d:m.date||'',f:m.from||m.actor||'',rx:(m.reactions||[]).map(x=>(x.emoji||'⭐')+(x.count>1?' '+x.count:'')),k:'text'};
+if(m.type==='service'){r.k='svc';r.t=r.pl=svcText(m);return r}
+[r.t,r.pl]=txt(m.text);r.rp=m.reply_to_message_id;r.fw=m.forwarded_from||m.saved_from;r.ed=m.edited;
+if(m.photo)r.k='photo';else if(m.media_type)r.k={sticker:'sticker',voice_message:'voice',video_message:'round',animation:'gif',video_file:'video',audio_file:'audio'}[m.media_type]||'file';else if(m.file)r.k='file';
+const p=m.photo||m.file;if(p){if(/^\(/.test(p))r.miss=1;else r.p=p}
+r.w=m.width;r.h=m.height;r.du=m.duration_seconds;r.se=m.sticker_emoji;r.fn=m.file_name;
+if(!r.t&&r.k==='text'){const a=m.location_information?'📍 Геопозиция':m.contact_information?'👤 Контакт':m.poll?'📊 '+m.poll.question:'';r.t=esc(a);r.pl=a}
+return r}
+/* ---------- import ---------- */
+async function importEntries(en){
+const js=en.find(e=>/(^|\/)result\.json$/.test(e.p))||(en.length===1&&/\.json$/i.test(en[0].p)?en[0]:null);
+if(!js){toast(en.some(e=>/\.html$/i.test(e.p))?'Это HTML-экспорт. Выполните экспорт в Telegram Desktop заново и выберите формат «JSON» (с медиа).':'Не найден result.json. Экспортируйте чат из Telegram Desktop в формате JSON и загрузите ZIP, папку или сам файл.',9000);return}
+let data;try{data=JSON.parse(await(await js.blob()).text())}catch(e){toast('Файл JSON повреждён: '+e.message,8000);return}
+const list=data.chats&&data.chats.list?data.chats.list:data.messages?[data]:null;if(!list){toast('В JSON нет сообщений. Нужен экспорт отдельного чата или всех чатов.',8000);return}
+const base=js.p.replace(/result\.json$/i,'').replace(/[^/]*\.json$/i,''),imp=Date.now().toString(36),me0=data.personal_information&&`${data.personal_information.first_name||''} ${data.personal_information.last_name||''}`.trim();
+const media=en.filter(e=>e!==js&&!/\.(html|css|js|json)$/i.test(e.p));let n=0;
+for(const e of media){toast(`Сохраняю файлы ${++n}/${media.length}…`,0);try{await put('media',await e.blob(),imp+'|'+(base&&e.p.startsWith(base)?e.p.slice(base.length):e.p))}catch(x){toast('Не хватает места: '+x.message,9000);return}}
+let c=0;for(const ch of list){const ms=(ch.messages||[]).map(norm).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);if(!ms.length)continue;
+const name=ch.name||'Без имени',cnt={};ms.forEach(m=>m.k!=='svc'&&(cnt[m.f]=(cnt[m.f]||0)+1));const who=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+const me=who.includes(me0)?me0:who.find(w=>w!==name)||who[0]||'',id=imp+'_'+(ch.id??c);
+await put('msgs',ms,id);await put('chats',{id,imp,name,me,multi:who.length>2,count:ms.length,first:ms[0].d,last:ms[ms.length-1].d,prev:ms[ms.length-1].pl||LBL[ms[ms.length-1].k]||''});c++}
+toast(c?`Импортировано чатов: ${c}`:'В экспорте нет сообщений');refreshList()}
+async function fromFiles(fs){fs=[...fs];if(!fs.length)return;toast('Читаю…',0);let en=[];
+for(const f of fs){if(/\.zip$/i.test(f.name)){try{const z=await JSZip.loadAsync(f);z.forEach((p,e)=>{if(!e.dir)en.push({p,blob:()=>e.async('blob')})})}catch(x){toast('Не удалось распаковать ZIP: '+x.message,8000);return}}
+else{const p=f.webkitRelativePath?f.webkitRelativePath.split('/').slice(1).join('/'):f.name;en.push({p,blob:async()=>f})}}
+try{await importEntries(en)}catch(x){toast('Ошибка импорта: '+x.message,9000)}}
+$('#f1').onchange=e=>{fromFiles(e.target.files);e.target.value=''};$('#f2').onchange=e=>{fromFiles(e.target.files);e.target.value=''};
+$('#imp').onclick=()=>$('#f1').click();
+/* ---------- list ---------- */
+const dfmt=d=>new Date(d.slice(0,10)+'T00:00').toLocaleDateString('ru',{day:'numeric',month:'short',year:'numeric'});
+async function refreshList(){let cs=[];try{cs=(await all('chats')).sort((a,b)=>a.last<b.last?1:-1)}catch(e){toast('Хранилище недоступно: '+e.message,9000)}
+$('#rows').innerHTML=cs.length?cs.map(c=>`<div class="row" data-id="${esc(c.id)}">${av(c.name)}<div class="t"><div><b>${esc(c.name)}</b></div><div><small>${esc((c.prev||'').slice(0,70))}</small></div></div><small>${dfmt(c.last)}<br>${c.count} сообщ.</small></div>`).join(''):
+`<div class="empty"><h2>Архивов пока нет</h2><p>Как экспортировать переписку:</p><ol><li>Telegram Desktop → открыть чат → ⋯ → «Экспорт истории чата».</li><li>Формат — <b>JSON</b>, отметьте фото, видео, голосовые, кружки, стикеры, файлы.</li><li>Загрузите получившийся ZIP (или выберите папку целиком).</li></ol><span class="btn" id="i1">Выбрать ZIP / JSON</span><span class="btn g" id="i2">Выбрать папку</span></div>`;
+const a=$('#i1');if(a){a.onclick=()=>$('#f1').click();$('#i2').onclick=()=>$('#f2').click()}}
+$('#rows').onclick=e=>{const r=e.target.closest('.row');if(r)openChat(r.dataset.id)};
+/* ---------- chat ---------- */
+const S={},urls=[];let busy=0;
+const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);const b=await get('media',S.chat.imp+'|'+el.dataset.p).catch(()=>0);
+if(!b){const d=document.createElement('div');d.className='miss';d.textContent='Файл не найден в архиве';el.replaceWith(d);return}
+const u=URL.createObjectURL(b);urls.push(u);if(el.tagName==='A'){el.href=u;el.download=el.dataset.n}else el.src=u}),{rootMargin:'800px'});
+async function openChat(id){S.chat=await get('chats',id);S.msgs=await get('msgs',id);S.by={};S.msgs.forEach((m,i)=>S.by[m.id]=i);S.q='';S.k='';$('#q').value='';$('#bar').hidden=true;
+S.end=S.msgs.length;S.start=Math.max(0,S.end-200);$('#list').hidden=true;$('#chat').hidden=false;
+$('#av').innerHTML=av(S.chat.name);$('#cn').textContent=S.chat.name;$('#cs').textContent=`архив · ${S.chat.count} сообщ. · ${dfmt(S.chat.first)} – ${dfmt(S.chat.last)}`;
+chips();render();scrollTo(0,document.body.scrollHeight)}
+function chips(){$('#chips').innerHTML=[['','Все'],['photo','Фото'],['video','Видео'],['round','Кружки'],['voice','Голос'],['file','Файлы'],['sticker','Стикеры']].map(([k,l])=>`<button data-k="${k}" class="${S.k===k?'on':''}">${l}</button>`).join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.k=b.dataset.k;chips();render()};
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim().toLowerCase();render()},250)};
+$('#dq').onchange=e=>{const v=e.target.value;if(!v)return;const i=S.msgs.findIndex(m=>m.d.slice(0,10)>=v);i<0?toast('После этой даты сообщений нет'):jump(i)};
+function snip(m){return(m.pl||LBL[m.k]||'').slice(0,80)}
+function media(m){if(m.miss)return`<div class="miss">${LBL[m.k]||'Файл'}: не включён в экспорт</div>`;if(!m.p)return'';const p=esc(m.p),ar=m.w&&m.h?` style="aspect-ratio:${m.w}/${m.h}"`:'';
+switch(m.k){case'photo':return`<img class="ph" data-p="${p}"${ar} alt="">`;
+case'video':return`<video data-p="${p}" controls playsinline preload="metadata"${ar}></video>`;
+case'gif':return`<video data-p="${p}" autoplay muted loop playsinline></video>`;
+case'round':return`<video class="rd" data-p="${p}" playsinline loop></video>`;
+case'sticker':if(/\.tgs$/i.test(m.p))return`<div class="tgs">${esc(m.se||'🎴')}<small>анимированный стикер (.tgs) не поддерживается</small></div>`;return/\.webm$/i.test(m.p)?`<video class="st" data-p="${p}" autoplay muted loop playsinline></video>`:`<img class="ph st" data-p="${p}" alt="${esc(m.se)}">`;
+case'voice':{let h=parseInt(m.id)||7,b='';for(let i=0;i<30;i++){h=(h*1103515245+12345)&0x7fffffff;b+=`<i style="height:${20+h%75}%"></i>`}return`<div class="vo"><button class="pl">▶</button><div class="wf">${b}</div><small>${fd(m.du)}</small><audio data-p="${p}" preload="none"></audio></div>`}
+case'audio':return`<div>🎵 ${esc(m.fn||m.p.split('/').pop())}</div><audio controls data-p="${p}" preload="none"></audio>`}
+return`<a class="fl" data-p="${p}" data-n="${esc(m.fn||m.p.split('/').pop())}">📄 ${esc(m.fn||m.p.split('/').pop())}</a>`}
+const fd=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
+function mh(i,filt){const m=S.msgs[i];if(m.k==='svc')return`<div class="svc">${esc(m.t)}</div>`;const out=m.f===S.chat.me;let h='';
+if(!out&&S.chat.multi)h+=`<b class="nm" style="color:hsl(${hue(m.f)} 60% 45%)">${esc(m.f)}</b>`;
+if(m.fw)h+=`<div class="fw">Переслано от <b>${esc(m.fw)}</b></div>`;
+if(m.rp!=null){const j=S.by[m.rp],r=S.msgs[j];h+=r?`<a class="rp" data-j="${j}"><b>${esc(r.f)}</b>${esc(snip(r))}</a>`:`<div class="rp"><b>Ответ</b>сообщение отсутствует в экспорте</div>`}
+h+=media(m)+(m.t?`<div class="tx">${m.t}</div>`:'')+`<span class="mt">${m.rx.length?'<em>'+esc(m.rx.join(' '))+'</em> ':''}${m.ed?'изм. ':''}${m.d.slice(11,16)}</span>`;
+if(filt)h+=`<a class="go" data-j="${i}">К сообщению →</a>`;
+return`<div class="m ${out?'out':'in'}${m.k==='sticker'||m.k==='round'?' bare':''}" id="m${i}"><div class="bb">${h}</div></div>`}
+function render(){const f=S.q||S.k,M=S.msgs;let idx=[];
+if(f){const ks=S.k&&KF[S.k];for(let i=0;i<M.length&&idx.length<1000;i++){const m=M[i];if(m.k==='svc')continue;if(ks&&!ks.includes(m.k))continue;if(S.q&&!(m.pl||'').toLowerCase().includes(S.q))continue;idx.push(i)}}
+else for(let i=S.start;i<S.end;i++)idx.push(i);
+let h=f?`<div class="ban">Найдено: ${idx.length}${idx.length>=1000?'+':''}</div>`:`<div class="ban">📦 Архив переписки — только просмотр. Это не активный чат Telegram.</div>`+(S.start>0?'<div class="ban">↑ прокрутите вверх — загрузятся более ранние сообщения</div>':'');
+if(f&&(S.k==='photo'||S.k==='video')&&!S.q)h+=`<div class="grid">${idx.map(i=>media(M[i]).replace('<video','<video muted').replace(/ controls/,'')).join('')}</div>`;
+else{let day='';for(const i of idx){const d=M[i].d.slice(0,10);if(d!==day){day=d;h+=`<div class="dt"><span>${new Date(d+'T00:00').toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'})}</span></div>`}h+=mh(i,f)}}
+$('#msgs').innerHTML=h;document.querySelectorAll('#msgs [data-p]').forEach(e=>io.observe(e))}
+function jump(i){if(S.q||S.k){S.q='';S.k='';$('#q').value='';chips()}if(i<S.start||i>=S.end){S.start=Math.max(0,i-100);S.end=Math.min(S.msgs.length,i+100)}render();const e=$('#m'+i);if(e){e.scrollIntoView({block:'center'});e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1800)}}
+addEventListener('scroll',()=>{if(busy||$('#chat').hidden||S.q||S.k)return;const de=document.documentElement;
+if(scrollY<300&&S.start>0){busy=1;const h=de.scrollHeight;S.start=Math.max(0,S.start-150);render();scrollTo(0,scrollY+de.scrollHeight-h);setTimeout(()=>busy=0,120)}
+else if(innerHeight+scrollY>de.scrollHeight-400&&S.end<S.msgs.length){busy=1;S.end=Math.min(S.msgs.length,S.end+150);render();setTimeout(()=>busy=0,120)}},{passive:true});
+$('#up').onclick=()=>{S.q=S.k='';$('#q').value='';chips();S.start=0;S.end=Math.min(S.msgs.length,200);render();scrollTo(0,0)};
+$('#dn').onclick=()=>{S.q=S.k='';$('#q').value='';chips();S.end=S.msgs.length;S.start=Math.max(0,S.end-200);render();scrollTo(0,document.body.scrollHeight)};
+$('#bs').onclick=()=>{const b=$('#bar');b.hidden=!b.hidden;if(!b.hidden)$('#q').focus()};
+$('#back').onclick=()=>{$('#chat').hidden=true;$('#list').hidden=false;$('#msgs').innerHTML='';urls.splice(0).forEach(URL.revokeObjectURL);refreshList();scrollTo(0,0)};
+/* clicks */
+$('#msgs').onclick=e=>{const t=e.target,j=t.closest('[data-j]');if(j){jump(+j.dataset.j);return}
+if(t.matches('img.ph')&&t.src&&!t.classList.contains('st')){const l=$('#lb');l.innerHTML=`<img src="${t.src}" alt="">`;l.hidden=false;return}
+if(t.classList.contains('pl')){const a=t.parentNode.querySelector('audio');if(!a.src){toast('Файл ещё загружается…',1500);return}document.querySelectorAll('audio').forEach(x=>x!==a&&x.pause());a.paused?a.play():a.pause();return}
+if(t.classList.contains('rd')&&t.src){t.paused?(document.querySelectorAll('video.rd').forEach(x=>x.pause()),t.play()):t.pause()}};
+$('#lb').onclick=()=>$('#lb').hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').hidden=true;$('#sheet').hidden=true}});
+for(const ev of['play','pause','ended'])document.addEventListener(ev,e=>{const a=e.target;if(a.tagName!=='AUDIO'||!a.closest('.vo'))return;a.parentNode.querySelector('.pl').textContent=a.paused?'▶':'❚❚';if(ev==='ended')a.parentNode.querySelectorAll('.wf i').forEach(x=>x.classList.remove('on'))},true);
+document.addEventListener('timeupdate',e=>{const a=e.target;if(a.tagName!=='AUDIO'||!a.closest('.vo'))return;const b=a.parentNode.querySelectorAll('.wf i'),n=Math.round(b.length*a.currentTime/(a.duration||1));b.forEach((x,i)=>x.classList.toggle('on',i<n))},true);
+/* sheet / stats / menu */
+function sheet(h){const s=$('#sheet');s.innerHTML=`<div class="c">${h}</div>`;s.hidden=false}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.hidden=true};
+$('#bst').onclick=()=>{const M=S.msgs.filter(m=>m.k!=='svc'),by={},days={},ty={};M.forEach(m=>{by[m.f]=(by[m.f]||0)+1;const d=m.d.slice(0,10);days[d]=(days[d]||0)+1;ty[m.k]=(ty[m.k]||0)+1});
+const mx=Math.max(...Object.values(by)),top=Object.entries(days).sort((a,b)=>b[1]-a[1]).slice(0,5),nd=Object.keys(days).length;
+sheet(`<h3>Статистика</h3><p>Всего: <b>${M.length}</b> · дней с перепиской: <b>${nd}</b> · в среднем <b>${(M.length/nd).toFixed(1)}</b>/день</p><p>Первое: ${S.msgs[0].d.replace('T',' ').slice(0,16)}<br>Последнее: ${S.chat.last.replace('T',' ').slice(0,16)}</p>`+
+Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div>${esc(n)} — ${c}</div><div class="bar2" style="width:${c/mx*100}%"></div>`).join('')+
+`<p><b>Самые активные дни</b></p>`+top.map(([d,c])=>`<div>${dfmt(d)} — ${c}</div>`).join('')+
+`<p><b>Вложения:</b> ${Object.entries(ty).filter(([k])=>k!=='text').map(([k,c])=>`${LBL[k]||k}: ${c}`).join(' · ')||'нет'}</p><button class="btn" onclick="$('#sheet').hidden=true">Закрыть</button>`)};
+$('#bm').onclick=()=>sheet(`<button class="btn g" id="a1">⇄ Поменять стороны (кто «я»)</button><br><button class="btn g" id="a2">⤓ Экспорт сообщений (JSON, без медиа)</button><br><button class="btn" id="a3" style="background:#d33">🗑 Удалить этот чат</button>`+
+`<script>0<\/script>`.replace(/<script>.*/,''));
+$('#sheet').addEventListener('click',async e=>{const id=e.target.id;if(!S.chat||$('#chat').hidden)return;
+if(id==='a1'){const w=[...new Set(S.msgs.filter(m=>m.k!=='svc').map(m=>m.f))],i=w.indexOf(S.chat.me);S.chat.me=w[(i+1)%w.length];await put('chats',S.chat);$('#sheet').hidden=true;render();toast('Ваша сторона: '+S.chat.me)}
+if(id==='a2'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({chat:S.chat.name,messages:S.msgs},null,1)],{type:'application/json'}));a.download=S.chat.name.replace(/[^\wа-яё-]+/gi,'_')+'.json';a.click();$('#sheet').hidden=true}
+if(id==='a3')sheet(`<p>Удалить чат «${esc(S.chat.name)}» и его медиа с этого устройства? Это необратимо.</p><button class="btn" id="a4" style="background:#d33">Удалить</button><button class="btn g" onclick="$('#sheet').hidden=true">Отмена</button>`);
+if(id==='a4'){const c=S.chat;await del('chats',c.id);await del('msgs',c.id);if(!(await all('chats')).some(x=>x.imp===c.imp))await delPrefix(c.imp+'|');$('#sheet').hidden=true;$('#back').click();toast('Чат удалён')}});
+refreshList();navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
+</script></body></html>
